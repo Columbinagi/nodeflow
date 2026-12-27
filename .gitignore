@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Node / pnpm / build
+node_modules/
+dist/
+build/
+.vite/
+.turbo/
+.cache/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Local database files
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Coverage & editors
+coverage/
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,213 @@
+/* Design Tokens v2 — 飞书现代通透质感（Design System v2 / R1.2 对齐版） */
+:root {
+  /* ===== 品牌与交互主色（延续飞书项目蓝） ===== */
+  --nf-primary: #3250EB;
+  --nf-primary-hover: #2441D6;
+  --nf-primary-active: #1B33B3;
+  --nf-primary-light: #EEF2FD;
+  --nf-primary-light-hover: #DCE4FC;
+  --nf-primary-light-active: #C0CEFA;
+
+  /* ===== flowkit 节点流专用高亮色 [flowkit·基准] ===== */
+  --nf-flow-accent: #1f4f8f;
+  --nf-flow-accent-soft: #e8f0fa;
+  --nf-flow-dim-opacity: 1; /* L29 已废止非关联节点淡出 */
+
+  /* 兼容别名 */
+  --nf-primary-soft: var(--nf-primary-light);
+  --nf-accent: var(--nf-primary);
+  --nf-accent-soft: var(--nf-primary-light);
+
+  /* ===== 表面微色差与轻填充（靠色差与留白分层，克制描边） ===== */
+  --nf-nav-bg: #F7F8FA;
+  --nf-canvas-bg: #F4F5F7;
+  --nf-canvas-subtle: #F7F8FA;
+  --nf-surface: #FFFFFF;
+  --nf-table-header-bg: #FAFAFB;
+  --nf-surface-subtle: #F7F8FA;
+  --nf-column-bg: #F2F3F5; /* 供后续 T1.6 看板列 */
+  --nf-fill-0: rgba(28, 31, 35, 0.04);
+  --nf-fill-1: rgba(28, 31, 35, 0.07);
+  --nf-fill-2: rgba(28, 31, 35, 0.11);
+  --nf-disabled-fill: rgba(28, 31, 35, 0.03);
+
+  /* ===== 文本三级与发丝级边框 ===== */
+  --nf-text-0: #1C1F23;
+  --nf-text-1: rgba(28, 31, 35, 0.78);
+  --nf-text-2: rgba(28, 31, 35, 0.55);
+  --nf-disabled-text: rgba(28, 31, 35, 0.35);
+  --nf-border: rgba(28, 31, 35, 0.06);
+  --nf-border-card: rgba(28, 31, 35, 0.08);
+  --nf-border-control: rgba(28, 31, 35, 0.14);
+  --nf-border-control-hover: rgba(28, 31, 35, 0.24);
+  --nf-disabled-border: rgba(28, 31, 35, 0.06);
+  --nf-overlay-bg: rgba(28, 31, 35, 0.22);
+
+  /* 兼容别名 */
+  --nf-ink: var(--nf-text-0);
+  --nf-ink-secondary: var(--nf-text-1);
+  --nf-ink-muted: var(--nf-text-2);
+  --nf-ink-faint: #8F959E;
+  --nf-border-strong: var(--nf-border-control);
+
+  /* ===== 功能色（Semi 色阶映射） ===== */
+  --nf-success: #3BB346;
+  --nf-success-hover: #30953B;
+  --nf-success-bg: #ECF7EC;
+  --nf-success-text: #25772F;
+  --nf-warning: #FC8800;
+  --nf-warning-hover: #D26700;
+  --nf-warning-bg: #FFF8EA;
+  --nf-warning-text: #D26700;
+  --nf-danger: #F93920;
+  --nf-danger-hover: #D52515;
+  --nf-danger-bg: #FEF2ED;
+  --nf-danger-text: #D52515;
+
+  /* ===== 节点状态语义色（未开始灰 / 进行中暖黄 / 已完成绿 / 超期红） ===== */
+  --nf-node-pending-dot: #8F959E;
+  --nf-node-pending-bg: #FFFFFF;
+  --nf-node-active-dot: #F2B705;
+  --nf-node-active-bg: #FFFDEA;
+  --nf-node-active-border: #F2C94C;
+  --nf-node-done-dot: #3BB346;
+  --nf-node-done-bg: #ECF7EC;
+  --nf-node-done-text: #25772F;
+  --nf-node-overdue-dot: #F93920;
+  --nf-node-overdue-bg: #FEF2ED;
+  --nf-node-frozen-dot: #6F5FF4;
+  --nf-node-frozen-bg: #F5F0FE;
+  --nf-node-terminated-dot: #8F959E;
+  --nf-node-terminated-bg: #F5F6F7;
+
+  /* 节点状态兼容变量 */
+  --nf-status-not-started: #8F959E;
+  --nf-status-in-progress: #F2B705;
+  --nf-status-in-progress-bg: #FFFDEA;
+  --nf-status-completed: #3BB346;
+  --nf-status-completed-bg: #ECF7EC;
+  --nf-status-overdue: #F93920;
+  --nf-status-frozen: #6F5FF4;
+  --nf-status-milestone: #F2B705;
+
+  /* 阶段门类型标识色 */
+  --nf-gate-bg: #F8F9FA;
+  --nf-gate-border: #D0D3D6;
+  --nf-gate-badge-bg: #4E5969;
+  --nf-gate-ink: #1C1C23;
+
+  /* ===== 现代圆角阶梯（淘汰生硬 3px） ===== */
+  --nf-radius-xs: 4px;
+  --nf-radius-sm: 6px;
+  --nf-radius-md: 6px;
+  --nf-radius-popover: 8px;
+  --nf-radius-card: 10px;
+  --nf-radius-lg: 12px;
+  --nf-radius-full: 9999px;
+  --nf-radius: 6px;
+
+  /* ===== 控件尺寸与间距（4px 倍数） ===== */
+  --nf-control-h: 32px;
+  --nf-control-h-sm: 24px;
+  --nf-control-pad-x: 12px;
+  --nf-tag-h: 20px;
+  --nf-tag-h-lg: 24px;
+  --nf-nav-item-h: 36px;
+  --nf-sidebar-w: 224px;
+  --nf-sidebar-collapsed-w: 60px;
+  --nf-topbar-h: 52px;
+  --nf-drawer-w: 360px;
+  --nf-table-head-h: 40px;
+  --nf-row-compact: 40px;
+  --nf-row-default: 48px;
+  --nf-row-tall: 56px;
+  --nf-row-xtall: 72px;
+
+  --nf-space-1: 4px;
+  --nf-space-2: 8px;
+  --nf-space-3: 12px;
+  --nf-space-4: 16px;
+  --nf-space-5: 20px;
+  --nf-space-6: 24px;
+  --nf-space-8: 32px;
+  --nf-space-10: 40px;
+
+  /* ===== 字号与字重（严格 12 / 14 / 16 / 20px 四档，字重 400 / 500 / 600） ===== */
+  --nf-text-xs: 12px;
+  --nf-text-sm: 14px;
+  --nf-text-md: 16px;
+  --nf-text-lg: 20px;
+  --nf-leading-xs: 16px;
+  --nf-leading-sm: 20px;
+  --nf-leading-md: 24px;
+  --nf-leading-lg: 30px;
+  --nf-weight-regular: 400;
+  --nf-weight-medium: 500;
+  --nf-weight-semibold: 600;
+  --nf-weight-bold: 600;
+  --nf-tracking-tight: -0.015em;
+  --nf-font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+  --nf-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ===== 阴影（Ring + Lift 柔影，普通白卡轻盈分层） ===== */
+  --nf-shadow-none: none;
+  --nf-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nf-shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(28, 31, 35, 0.08);
+  --nf-shadow-elevated: 0 0 0 1px rgba(28, 31, 35, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
+  --nf-shadow-drawer: -1px 0 0 rgba(28, 31, 35, 0.06), -8px 0 24px rgba(15, 23, 42, 0.06);
+  --nf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nf-shadow-panel: 0 0 0 1px rgba(28, 31, 35, 0.06), 0 10px 28px rgba(15, 23, 42, 0.08);
+
+  /* ===== 弹窗官方宽度 ===== */
+  --nf-modal-sm: 480px;
+  --nf-modal-md: 640px;
+  --nf-modal-lg: 800px;
+  --nf-modal-xl: 1080px;
+  --nf-popconfirm-w: 510px;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--nf-canvas-bg);
+    color: var(--nf-text-0);
+    font-family: var(--nf-font-sans);
+    font-size: var(--nf-text-sm);
+    line-height: var(--nf-leading-sm);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 纯净浅灰底色 */
+.nf-clean-bg {
+  background-color: var(--nf-canvas-bg);
+}
+
+/* 区块标题左侧 3px 竖色条规范 */
+.nf-sec-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--nf-text-sm);
+  font-weight: var(--nf-weight-bold);
+  color: var(--nf-text-0);
+  line-height: var(--nf-leading-sm);
+}
+
+.nf-sec-heading::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background-color: var(--nf-primary);
+  flex-shrink: 0;
+}
