@@ -15,7 +15,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Crosshair, Maximize2, Minus, Plus, Scan } from 'lucide-react';
+import { AlertTriangle, ChevronDown, ChevronRight, Crosshair, Maximize2, Minus, Plus, Scan } from 'lucide-react';
 import {
   buildFlowSpecFromTemplate,
   layout,
@@ -649,7 +649,8 @@ export function NodeFlowCanvas({
           role="alert"
           className="px-3 py-1.5 bg-red-50 border-b border-red-200 text-red-700 text-[12px] font-medium flex items-center gap-2"
         >
-          <span>⚠ {layoutError}</span>
+          <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>{layoutError}</span>
         </div>
       )}
 
